@@ -28,7 +28,7 @@ class SessionController extends Controller
 
         request()->session()->regenerate();
 
-        return redirect('/careers');
+        return redirect('/dashboard');
     }
 
     public function destroy()

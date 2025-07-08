@@ -17,7 +17,7 @@ class TagFactory extends Factory
     public function definition(): array
     {
 
-        $tagNames = ['Full-time','Remote','Contract','Part-time','On-site'];
+        $tagNames = ['Engineering', 'Business', 'Data', 'Design', 'Marketing', 'Sales', 'Support', 'Product Management'];
 
         return [
             'name' => fake()->randomElement($tagNames)

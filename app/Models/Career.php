@@ -12,7 +12,18 @@ class Career extends Model
     
     protected $table = 'career_listings';
 
-    protected $fillable = ['employer_id', 'title', 'salary'];
+    protected $fillable = [
+        'employer_id',
+        'title',
+        'salary',
+        'location',
+        'work_arrangement',
+        'employment_type',
+        'job_description',
+        'qualifications',
+        'url',
+        'featured'
+    ];
 
     public function employer()
     {

@@ -19,10 +19,8 @@ return new class extends Migration
 
         Schema::create('career_tag', function (Blueprint $table) {
             $table->id();
-            $table->foreignIdFor(\App\Models\Career::class, 'career_listing_id')
-                ->constrained()->cascadeOnDelete();
-            $table->foreignIdFor(\App\Models\Tag::class)
-                ->constrained()->cascadeOnDelete();
+            $table->foreignIdFor(\App\Models\Career::class, 'career_listing_id')->constrained()->cascadeOnDelete();
+            $table->foreignIdFor(\App\Models\Tag::class)->constrained()->cascadeOnDelete();
             $table->timestamps();   
         });
     }

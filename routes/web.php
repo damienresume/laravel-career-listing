@@ -1,20 +1,20 @@
 <?php
 
 use App\Http\Controllers\CareerController;
+use App\Http\Controllers\HomeController;
 use App\Http\Controllers\RegisterUserController;
 use App\Http\Controllers\SessionController;
-use App\Jobs\TranslateCareer;
-use App\Models\Career;
 use Illuminate\Support\Facades\Route;
 
-
-Route::view('/', 'dashboard');
+Route::get('/', [HomeController::class, 'index']);
+Route::view('/dashboard', 'dashboard')->middleware('auth');
+Route::view('/about', 'about');
 Route::view('/contact', 'contact');
 
-Route::get('/careers', [CareerController::class, 'index']);
-Route::get('/careers/create', [CareerController::class, 'create']);
+Route::get('/careers', [CareerController::class, 'index'])->middleware('auth');
+Route::get('/careers/create', [CareerController::class, 'create'])->middleware('auth');
 Route::post('/careers', [CareerController::class, 'store'])->middleware('auth');
-Route::get('/careers/{career}', [CareerController::class, 'show']);
+Route::get('/careers/{career}', [CareerController::class, 'show'])->middleware('auth');
 
 Route::get('/careers/{career}/edit', [CareerController::class, 'edit'])
     ->middleware('auth')

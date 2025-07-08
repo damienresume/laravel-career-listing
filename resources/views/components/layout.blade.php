@@ -9,7 +9,7 @@
     </head>
     <body class="h-full">
         <div class="min-h-full">
-            <nav class="bg-gray-800">
+            <nav class="bg-gradient-to-r from-purple-600 to-indigo-500">
                 <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
                     <div class="flex h-16 items-center justify-between">
                         <div class="flex items-center">
@@ -18,8 +18,14 @@
                             </div>
                             <div class="hidden md:block">
                                 <div class="ml-10 flex items-baseline space-x-4">
-                                    <x-nav-link href="/" :active="request()->is('/')">Dashboard</x-nav-link>
+                                @auth
+                                    <x-nav-link href="/dashboard" :active="request()->is('/dashboard')">Dashboard</x-nav-link>
                                     <x-nav-link href="/careers" :active="request()->is('careers')">Careers</x-nav-link>
+                                @endauth
+                                @guest
+                                    <x-nav-link href="/" :active="request()->is('/')">Home</x-nav-link>
+                                    <x-nav-link href="/about" :active="request()->is('about')">About</x-nav-link>
+                                @endguest
                                     <x-nav-link href="/contact" :active="request()->is('contact')">Contact</x-nav-link>                                
                                 </div>
                             </div>
@@ -31,7 +37,7 @@
                                 <x-nav-link href="/register" :active="request()->is('register')">Register</x-nav-link>
                                 @endguest
                                 @auth
-                                <button type="button" class="relative rounded-full bg-gray-800 p-1 text-gray-400 hover:text-white focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-gray-800 focus:outline-hidden">
+                                <button type="button" class="relative rounded-full bg-white bg-opacity-10 p-1 text-indigo-100 hover:bg-white hover:bg-opacity-20 hover:text-white transition duration-150 ease-in-out focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-purple-600 focus:outline-hidden">
                                     <span class="absolute -inset-1.5"></span>
                                     <span class="sr-only">View notifications</span>
                                     <svg class="size-6" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon">
@@ -41,10 +47,10 @@
                                 <!-- Profile dropdown -->
                                 <div class="relative ml-3">
                                     <div>
-                                        <button type="button" class="relative flex max-w-xs items-center rounded-full bg-gray-800 text-sm focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-gray-800 focus:outline-hidden" id="user-menu-button" aria-expanded="false" aria-haspopup="true">
+                                        <button type="button" class="relative flex max-w-xs items-center rounded-full bg-white bg-opacity-10 text-sm hover:bg-white hover:bg-opacity-20 transition duration-150 ease-in-out focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-purple-600 focus:outline-hidden" id="user-menu-button" aria-expanded="false" aria-haspopup="true">
                                             <span class="absolute -inset-1.5"></span>
                                             <span class="sr-only">Open user menu</span>
-                                            <img class="size-10 rounded-full" src="{{ asset('storage/cyborg.jpeg') }}" alt="Cyborg" />
+                                            <img class="size-10 rounded-full" src="{{ asset('storage/default.jpg') }}" alt="Cyborg" />
                                         </button>
                                     </div>
                                 </div>
@@ -57,7 +63,7 @@
                         </div>
                         <div class="-mr-2 flex md:hidden">
                             <!-- Mobile menu button -->
-                            <button type="button" class="relative inline-flex items-center justify-center rounded-md bg-gray-800 p-2 text-gray-400 hover:bg-gray-700 hover:text-white focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-gray-800 focus:outline-hidden" aria-controls="mobile-menu" aria-expanded="false">
+                                <button type="button" class="relative inline-flex items-center justify-center rounded-md bg-white bg-opacity-10 p-2 text-indigo-100 hover:bg-white hover:bg-opacity-20 hover:text-white transition duration-150 ease-in-out focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-purple-600 focus:outline-hidden" aria-controls="mobile-menu" aria-expanded="false">
                                 <span class="absolute -inset-0.5"></span>
                                 <span class="sr-only">Open main menu</span>
                                 <!-- Menu open: "hidden", Menu closed: "block" -->
@@ -75,21 +81,21 @@
                 <!-- Mobile menu, show/hide based on menu state. -->
                 <div class="md:hidden" id="mobile-menu">
                     <div class="space-y-1 px-2 pt-2 pb-3 sm:px-3">
-                        <!-- Current: "bg-gray-900 text-white", Default: "text-gray-300 hover:bg-gray-700 hover:text-white" -->
-                        <a href="/" class="block rounded-md bg-gray-900 px-3 py-2 text-base font-medium text-white" aria-current="page">Dashboard</a>
-                        <a href="/careers" class="block rounded-md px-3 py-2 text-base font-medium text-gray-300 hover:bg-gray-700 hover:text-white">Careers</a>
-                        <a href="/contact" class="block rounded-md px-3 py-2 text-base font-medium text-gray-300 hover:bg-gray-700 hover:text-white">Contact</a>
+                        <!-- Current: "bg-white bg-opacity-20 text-white", Default: "text-indigo-100 hover:bg-white hover:bg-opacity-10" -->
+                        <a href="/" class="block rounded-md bg-white bg-opacity-20 px-3 py-2 text-base font-medium text-white transition duration-150 ease-in-out" aria-current="page">Dashboard</a>
+                        <a href="/careers" class="block rounded-md px-3 py-2 text-base font-medium text-indigo-100 hover:bg-white hover:bg-opacity-10 hover:text-white transition duration-150 ease-in-out">Careers</a>
+                        <a href="/contact" class="block rounded-md px-3 py-2 text-base font-medium text-indigo-100 hover:bg-white hover:bg-opacity-10 hover:text-white transition duration-150 ease-in-out">Contact</a>
                     </div>
-                    <div class="border-t border-gray-700 pt-4 pb-3">
+                    <div class="border-t border-purple-400 border-opacity-25 pt-4 pb-3">
                         <div class="flex items-center px-5">
                             <div class="shrink-0">
                                 <img class="size-10 rounded-full" src="{{ asset('storage/cyborg.jpeg') }}" alt="Cyborg" />
                             </div>
                             <div class="ml-3">
                                 <div class="text-base/5 font-medium text-white">John Doe</div>
-                                <div class="text-sm font-medium text-gray-400">john@example.com</div>
+                                <div class="text-sm font-medium text-indigo-200">john@example.com</div>
                             </div>
-                            <button type="button" class="relative ml-auto shrink-0 rounded-full bg-gray-800 p-1 text-gray-400 hover:text-white focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-gray-800 focus:outline-hidden">
+                            <button type="button" class="relative ml-auto shrink-0 rounded-full bg-white bg-opacity-10 p-1 text-indigo-100 hover:bg-white hover:bg-opacity-20 hover:text-white transition duration-150 ease-in-out focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-purple-600 focus:outline-hidden">
                                 <span class="absolute -inset-1.5"></span>
                                 <span class="sr-only">View notifications</span>
                                 <svg class="size-6" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon">
@@ -100,18 +106,37 @@
                     </div>
                 </div>
             </nav>
-            <header class="bg-white shadow-sm">
-                <div class="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8 sm:flex sm:justify-between">
-                    <h1 class="text-3xl font-bold tracking-tight text-gray-900">{{ $heading }}</h1>
-
-                    <x-button href="/careers/create">Create Job</x-button>
+            @if(isset($heading))
+            <header class="bg-gradient-to-r from-purple-600 to-indigo-600 shadow-lg">
+                <div class="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+                    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between">
+                        <div class="mb-4 sm:mb-0">
+                            <h1 class="text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
+                                {{ $heading }}
+                            </h1>
+                            <div class="mt-2 h-1 w-20 bg-white bg-opacity-30 rounded-full"></div>
+                        </div>
+                        @auth
+                        @unless(request()->is('careers/create'))
+                        <div class="flex-shrink-0">
+                            <a href="/careers/create" class="inline-flex items-center px-6 py-3 border border-white border-opacity-20 text-base font-medium rounded-lg text-white bg-white bg-opacity-10 hover:bg-opacity-20 transition-all duration-200 shadow-lg hover:shadow-xl">
+                                <svg class="-ml-1 mr-3 h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"/>
+                                </svg>
+                                Post Job
+                            </a>
+                        </div>
+                        @endunless
+                        @endauth
+                    </div>
                 </div>
             </header>
+            @endif
+
             <main>
-                <div class="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
+                <div class="mx-auto">
                     {{ $slot }}
                 </div>
             </main>
-        </div>
-    </body>
+
 </html>
